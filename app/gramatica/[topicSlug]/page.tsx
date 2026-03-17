@@ -1,4 +1,4 @@
- import Link from "next/link";
+import Link from "next/link";
 import HomeButton from "@/components/HomeButton";
 import GrammarQuiz from "@/components/GrammarQuiz";
 import { generateCommonAdjectivesQuiz } from "@/lib/grammar/commonAdjectivesQuiz";
@@ -10,6 +10,7 @@ import { generateFunctionWordsQuiz } from "@/lib/grammar/functionWordsQuiz";
 import { generateImperativesRequestsQuiz } from "@/lib/grammar/imperativesRequestsQuiz";
 import { generateModalAuxiliaryIrregularsQuiz } from "@/lib/grammar/modalAuxiliaryIrregularsQuiz";
 import { generatePhrasesInterjectionsQuiz } from "@/lib/grammar/phrasesInterjectionsQuiz";
+import { generateQuestionWordsQuiz } from "@/lib/grammar/questionWordsQuiz";
 
 type Props = {
   params: Promise<{ topicSlug: string }>;
@@ -52,6 +53,10 @@ const topicLabels: Record<string, { title: string; subtitle: string }> = {
     title: "Phrases & interjections",
     subtitle: "Frases e interjeições",
   },
+  "question-words": {
+    title: "Question words",
+    subtitle: "Palavras interrogativas",
+  },
 };
 
 export default async function GrammarTopicPage({ params }: Props) {
@@ -89,6 +94,8 @@ export default async function GrammarTopicPage({ params }: Props) {
       ? generateModalAuxiliaryIrregularsQuiz(8)
       : topicSlug === "phrases-interjections"
       ? generatePhrasesInterjectionsQuiz(8)
+      : topicSlug === "question-words"
+      ? generateQuestionWordsQuiz(8)
       : [];
 
   return (
@@ -126,7 +133,8 @@ export default async function GrammarTopicPage({ params }: Props) {
           topicSlug === "function-words" ||
           topicSlug === "imperatives-requests" ||
           topicSlug === "modal-auxiliary-irregulars" ||
-          topicSlug === "phrases-interjections" ? (
+          topicSlug === "phrases-interjections" ||
+          topicSlug === "question-words" ? (
             <>
               <div
                 style={{
