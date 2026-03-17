@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ─────────────────────────────────────────── */
+:root {
+  --blue:    #D6EAFF;
+  --green:   #D4F0E0;
+  --yellow:  #FFF3CC;
+  --orange:  #FFE4CC;
+  --base:    #FAFAFA;
+  --text:    #1A1A2E;
+  --border:  rgba(26, 26, 46, 0.08);
+  --radius:  16px;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  background-color: var(--base);
+  background-image: url("/images/background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Typography scale ───────────────────────────────────────── */
+.t-title  { font-size: 22px; font-weight: 500; line-height: 1.2; }
+.t-body   { font-size: 16px; font-weight: 400; line-height: 1.6; }
+.t-label  { font-size: 13px; font-weight: 500; line-height: 1.4; }
+.t-caps   {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─── Card ───────────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover { transform: translateY(-2px); }
+.card-blue   { background: var(--blue); }
+.card-green  { background: var(--green); }
+.card-yellow { background: var(--yellow); }
+.card-orange { background: var(--orange); }
+
+/* ─── Animations ─────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes progressIn {
+  from { width: 0; }
+}
+
+.fade-up {
+  animation: fadeUp 0.4s ease both;
+}
+.fade-up-1 { animation-delay: 0.05s; }
+.fade-up-2 { animation-delay: 0.10s; }
+.fade-up-3 { animation-delay: 0.15s; }
+.fade-up-4 { animation-delay: 0.20s; }
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #fafafa 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 8px;
+}
+
+.progress-bar {
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Quiz options ───────────────────────────────────────────── */
+.quiz-option {
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 400;
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  text-align: left;
+  width: 100%;
+}
+.quiz-option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(26, 26, 46, 0.2);
+  background: var(--blue);
+}
+.quiz-option.correct {
+  background: var(--green);
+  border-color: #6bcb94;
+}
+.quiz-option.wrong {
+  background: #FFE4E4;
+  border-color: #f4a0a0;
+}
+.quiz-option.muted { opacity: 0.45; pointer-events: none; }
+
+/* ─── CTA button ─────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--text);
+  color: var(--base);
+  border: none;
+  border-radius: var(--radius);
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.btn-ghost:hover { background: var(--blue); }
+
+/* ─── Sentence builder tokens ────────────────────────────────── */
+.token {
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 400;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+  line-height: 1.3;
+}
+.token:hover:not(:disabled) { background: var(--blue); transform: translateY(-1px); }
+.token.placed { background: var(--blue); border-color: rgba(26,26,46,0.18); }
+.token.distractor { opacity: 0.4; pointer-events: none; }
+
+/* ─── Match exercise ─────────────────────────────────────────── */
+.match-item {
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 400;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  line-height: 1.4;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.match-item:hover:not(:disabled) { background: var(--blue); transform: translateY(-1px); }
+.match-item.sel   { background: var(--blue); border-color: rgba(26,26,46,0.25); }
+.match-item.done  { background: var(--green); border-color: #6bcb94; cursor: default; pointer-events: none; }
+.match-item.wrong { background: #FFE4E4; border-color: #f4a0a0; }
+
+/* ─── Listening card ─────────────────────────────────────────── */
+.listen-card {
+  background: var(--blue);
+  border: 0.5px solid rgba(26,26,46,0.08);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.listen-btn {
+  background: var(--text);
+  color: var(--base);
+  border: none;
+  border-radius: 50%;
+  width: 64px; height: 64px;
+  font-size: 26px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.listen-btn:hover { opacity: 0.8; transform: scale(1.05); }
+
+/* ─── Blob / float button animations ────────────────────────── */
+@keyframes blob-morph {
+  0%,  100% { border-radius: 60% 40% 55% 45% / 55% 45% 60% 40%; }
+  25%        { border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%; }
+  50%        { border-radius: 55% 45% 60% 40% / 45% 60% 40% 55%; }
+  75%        { border-radius: 40% 60% 45% 55% / 60% 45% 55% 40%; }
+}
+@keyframes btn-float-low {
+  0%, 100% { transform: translateY(0px);  }
+  50%       { transform: translateY(-5px); }
+}
+@keyframes btn-float-medium {
+  0%, 100% { transform: translateY(0px);  }
+  50%       { transform: translateY(-9px); }
+}
+@keyframes btn-float-high {
+  0%, 100% { transform: translateY(0px);   }
+  50%       { transform: translateY(-15px); }
+}
+
+/* blob variants — morph + float combined */
+.blob-btn-low {
+  animation:
+    blob-morph      6s   ease-in-out infinite,
+    btn-float-low   6s   ease-in-out infinite;
+}
+.blob-btn-medium {
+  animation:
+    blob-morph        3.5s ease-in-out infinite,
+    btn-float-medium  3.5s ease-in-out infinite;
+}
+.blob-btn-high {
+  animation:
+    blob-morph      2s   ease-in-out infinite,
+    btn-float-high  2s   ease-in-out infinite;
+}
+
+/* float-only variants (rounded / pill shapes) */
+.float-btn-low    { animation: btn-float-low    6s   ease-in-out infinite; }
+.float-btn-medium { animation: btn-float-medium 3.5s ease-in-out infinite; }
+.float-btn-high   { animation: btn-float-high   2s   ease-in-out infinite; }
+
+/* ─── Home button ────────────────────────────────────────────── */
+/* ─── Travel Through History — cinematic text animation ─────── */
+@keyframes journey-slide {
+  0%   { opacity: 0; transform: translateX(-140px); filter: blur(10px); }
+  16%  { opacity: 1; transform: translateX(-24px);  filter: blur(0);
+         text-shadow: 0 0 40px rgba(255, 216, 77, 0.9), 0 0 80px rgba(255, 216, 77, 0.4); }
+  58%  { opacity: 1; transform: translateX(56px);   filter: blur(0);
+         text-shadow: 0 0 24px rgba(255, 216, 77, 0.5); }
+  82%  { opacity: 0; transform: translateX(140px);  filter: blur(8px); text-shadow: none; }
+  100% { opacity: 0; transform: translateX(140px);  filter: blur(8px); text-shadow: none; }
+}
+
+.journey-text {
+  animation: journey-slide 5s ease-in-out infinite;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* ─── Body hotspot buttons ───────────────────────────────────── */
+.hotspot-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.hotspot-dot:hover {
+  transform: translate(-50%, -50%) scale(1.55);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Home button ────────────────────────────────────────────── */
+.home-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0E4A67;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(14,74,103,0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  -webkit-font-smoothing: antialiased;
+}
+.home-btn:hover {
+  background: #165e82;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(14,74,103,0.45);
+}
+
+/* ─── Grammar Section ────────────────────────────────────────── */
+.grammar-section {
+  margin-top: 20px;
+}
+
+.grammar-main-btn {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.grammar-main-btn:hover {
+  background: var(--blue);
+}
+
+.grammar-cloud {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.grammar-blob {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.grammar-blob:hover {
+  background: var(--blue);
+  transform: translateY(-2px);
+}
+
+.grammar-blob span {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.grammar-blob small {
+  color: rgba(26, 26, 46, 0.6);
+  font-size: 12px;
+}

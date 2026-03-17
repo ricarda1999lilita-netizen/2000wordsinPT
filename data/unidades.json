@@ -1,0 +1,15 @@
+[
+  { "slug": "about-me",         "icon": "📚", "titulo": "Sobre Mim",            "descricao": "Apresentações, informação pessoal e como falar de ti próprio.", "ordem": 1  },
+  { "slug": "general-purpose",  "icon": "📝", "titulo": "Expressões Gerais",    "descricao": "Frases úteis para uma grande variedade de situações do dia-a-dia.", "ordem": 2  },
+  { "slug": "movement-training","icon": "🏋", "titulo": "Movimento e Treino",   "descricao": "Vocabulário e frases relacionados com atividade física e treino.", "ordem": 3  },
+  { "slug": "body-parts",       "icon": "💪", "titulo": "Partes do Corpo",      "descricao": "Vocabulário essencial do corpo para uso quotidiano e de saúde.", "ordem": 4  },
+  { "slug": "daily-life",       "icon": "🌅", "titulo": "Vida Quotidiana",      "descricao": "Português útil para rotinas, hábitos e ações comuns do dia-a-dia.", "ordem": 5  },
+  { "slug": "social",           "icon": "🤝", "titulo": "Social",               "descricao": "Interações sociais, frases educadas e conversas informais.", "ordem": 6  },
+  { "slug": "cafes",            "icon": "☕", "titulo": "Cafés",                "descricao": "Como pedir, falar e interagir num café português.", "ordem": 7  },
+  { "slug": "dating",           "icon": "❤️", "titulo": "Namoro",               "descricao": "Linguagem romântica e social para contextos de namoro.", "ordem": 8  },
+  { "slug": "running",          "icon": "🏃", "titulo": "Corrida",              "descricao": "Vocabulário de corrida, ritmo, movimento e treino.", "ordem": 9  },
+  { "slug": "yoga",             "icon": "🧘", "titulo": "Yoga",                 "descricao": "Vocabulário básico de yoga e instruções de meditação.", "ordem": 10 },
+  { "slug": "health",           "icon": "🩺", "titulo": "Saúde",                "descricao": "Sintomas, bem-estar e vocabulário médico essencial.", "ordem": 11 },
+  { "slug": "work",             "icon": "📈", "titulo": "Trabalho",             "descricao": "Vocabulário profissional e frases essenciais de escritório.", "ordem": 12 },
+  { "slug": "travel",           "icon": "✈️", "titulo": "Viagem",               "descricao": "Transportes, aeroportos, direções e situações de viagem.", "ordem": 13 }
+]

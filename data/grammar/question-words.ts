@@ -1,0 +1,15 @@
+export const questionWords = [
+  { pt: "como", en: "how, as, like" },
+  { pt: "quando", en: "when" },
+  { pt: "quem", en: "who, whom" },
+  { pt: "onde", en: "where" },
+  { pt: "quê / o quê", en: "what" },
+  { pt: "qual", en: "which, what" },
+  { pt: "quanto", en: "how much" },
+  { pt: "porquê", en: "why" },
+  { pt: "aonde", en: "where to" },
+  { pt: "quantos", en: "how many" },
+  { pt: "quantas", en: "how many" },
+  { pt: "qual / quais", en: "which, what" },
+  { pt: "quão", en: "how" },
+];
